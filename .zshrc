@@ -62,7 +62,7 @@ alias tn='tmux new-session -s'
 alias tl='tmux list-sessions'
 alias tk='tmux kill-session -t' 
 alias gs='git status'
-
+alias gt='git log --pretty=format:"%h - %ad : %s" --date=iso'
 # ============================================================================
 # TMUX AUTO-ATTACH
 # ============================================================================
