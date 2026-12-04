@@ -66,7 +66,7 @@ alias gt='git log --pretty=format:"%h - %ad : %s" --date=iso'
 # ============================================================================
 # TMUX AUTO-ATTACH
 # ============================================================================
-if [ -z "$TMUX" ]; then
+if [ -z "$TMUX" ] && [ -z "$REX_NO_TMUX" ]; then
     tmux attach || tmux new
 fi
 tmux set-option status off 2>/dev/null
@@ -136,9 +136,5 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# cmd-one terminal command helper
-source "/Users/chrissilva/Environment/projects/command-one/shell_integration.zsh" 
-
 
 export GEMINI_APY_KEY=$(security find-generic-password -a "$USER" -s "gemini_api_key" -w 2>/dev/null) 
