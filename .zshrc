@@ -63,13 +63,6 @@ alias tl='tmux list-sessions'
 alias tk='tmux kill-session -t' 
 alias gs='git status'
 alias gt='git log --pretty=format:"%h - %ad : %s" --date=iso'
-# ============================================================================
-# TMUX AUTO-ATTACH
-# ============================================================================
-if [ -z "$TMUX" ] && [ -z "$REX_NO_TMUX" ]; then
-    tmux attach || tmux new
-fi
-tmux set-option status off 2>/dev/null
 
 export PGPORT=5434
 export HOMEBREW_NO_ENV_HINTS=1  
