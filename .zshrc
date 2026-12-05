@@ -24,8 +24,15 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # VERSION MANAGERS
 # ============================================================================
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+_load_nvm() {
+  unset -f nvm node npm npx _load_nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+}
+nvm()  { _load_nvm; nvm "$@"; }
+node() { _load_nvm; node "$@"; }
+npm()  { _load_nvm; npm "$@"; }
+npx()  { _load_nvm; npx "$@"; }
 
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
@@ -36,10 +43,12 @@ export SDKMAN_DIR="$HOME/.sdkman"
 fpath=($HOME/.docker/completions $fpath)
 
 autoload -Uz compinit
-compinit -i
+if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
+  compinit -i
+else
+  compinit -C
+fi
 zstyle ':completion:*' menu select
-
-[ -s "/Users/data/.bun/_bun" ] && source "/Users/data/.bun/_bun"
 
 # ============================================================================
 # ALIASES
@@ -123,9 +132,6 @@ run() {
 
 
 eval "$(zoxide init zsh)"
-
-# Added by Antigravity CLI installer
-export PATH="$HOME/.local/bin:$PATH"
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
