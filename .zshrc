@@ -130,4 +130,3 @@ eval "$(zoxide init zsh)"
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-export GEMINI_APY_KEY=$(security find-generic-password -a "$USER" -s "gemini_api_key" -w 2>/dev/null) 
