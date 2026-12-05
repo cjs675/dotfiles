@@ -11,7 +11,6 @@ export STARSHIP_CONFIG=~/.config/starship/starship.toml
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 export PATH="$HOME/.cargo/bin:$PATH"                                          # Rust
-# export PATH="/usr/local/go/bin:$PATH"                                         # Legacy Go (commented out to use Homebrew Go)
 export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:$PATH"                  # GNU tar
 export PATH="/Applications/Postgres.app/Contents/Versions/18/bin:$PATH"       # Postgres
 export PATH="$HOME/.local/bin:$PATH"                                          # Local scripts
@@ -34,14 +33,9 @@ node() { _load_nvm; node "$@"; }
 npm()  { _load_nvm; npm "$@"; }
 npx()  { _load_nvm; npx "$@"; }
 
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
 # ============================================================================
 # SHELL COMPLETIONS
 # ============================================================================
-fpath=($HOME/.docker/completions $fpath)
-
 autoload -Uz compinit
 if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
   compinit -i
