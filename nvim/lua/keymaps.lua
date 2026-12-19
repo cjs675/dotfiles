@@ -31,3 +31,6 @@ vim.keymap.set("n", "<leader>u", function()
     vim.cmd.packadd("nvim.undotree")
     require("undotree").open()
 end, { desc = "Toggle builtin undotree" })
+
+-- cppman (cppreference docs with examples)
+vim.keymap.set("n", "<leader>cd", "<cmd>Cppman<cr>", { desc = "Open cppman docs for symbol under cursor" })
