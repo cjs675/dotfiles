@@ -23,7 +23,24 @@ vim.lsp.config("lua_ls", {
 
 vim.lsp.enable({
     "lua_ls",
-    "clangd",
     "gopls",
     "ts_ls"
 })
+
+local clangd_caps = vim.tbl_deep_extend('force', vim.lsp.protocol.make_client_capabilities(), {
+    offsetEncoding = { 'utf-16' },
+})
+
+vim.lsp.config('clangd', {
+    cmd = {
+        'clangd',
+        '--background-index',
+        '--clang-tidy',
+        '--header-insertion=iwyu',
+        '--completion-style=detailed',
+        '--function-arg-placeholders=1',
+    },
+    capabilities = clangd_caps,
+})
+
+vim.lsp.enable('clangd')
