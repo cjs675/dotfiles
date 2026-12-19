@@ -15,6 +15,8 @@ vim.pack.add({
     "https://github.com/nvim-telescope/telescope.nvim",
     "https://github.com/stevearc/conform.nvim",
     "https://github.com/akinsho/toggleterm.nvim",
+    "https://github.com/mfussenegger/nvim-dap",
+    "https://github.com/JetBrains/intellij-lsp.nvim",
 
 })
 
@@ -85,7 +87,11 @@ vim.keymap.set('n', '<leader>pk', function() MiniExtra.pickers.keymaps() end, { 
 require("mini.completion").setup({
     lsp_completion = {
         auto_setup = true,
-    }
+    },
+    window = {
+        info = { height = 25, width = 80, border = 'rounded' },
+        signature = { height = 25, width = 80, border = 'rounded' },
+    },
 })
 
 -- mini snippets --
@@ -101,7 +107,7 @@ MiniSnippets.setup({
         end,
     },
 })
-MiniSnippets.start_lsp_server({ match = false })
+MiniSnippets.start_lsp_server()
 
 vim.api.nvim_create_autocmd("Colorscheme", {
     callback = function()
@@ -152,27 +158,10 @@ require("nvim-tree").setup({
 })
 vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle Sidebar File Tree" })
 
-
--- grab nvim's default capabilities
-local default_caps = vim.lsp.protocol.make_client_capabilities()
-
--- add clangd-specific encoding to fix defaults 
-default_caps.offsetEncoding = { "utf-16" }
-
--- configure c++ lang server (clangd) 
-vim.lsp.config('clangd', {
-    cmd = {
-        "clangd",
-        "--background-index",
-        "--clang-tidy",
-        "--header-insertion=iwyu",
-        "--completion-style=detailed",
-    },
-    -- fix common conflict between clangd & encoding preferences 
-    capabilities =  default_caps,
+-- intellij-lsp.nvim --
+require("intellij-lsp").setup({
+    accept_eula = true, -- read EULA.txt in the downloaded bundle first
 })
-
-vim.lsp.enable('clangd')
 
 
 
